@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="cinema-dashboard-root">
+    
+        <div class="cinema-video-container">
+            <video class="cinema-video-bg" autoplay loop muted playsinline poster="../../Assets/plocation.mp4">
+                <source src="../../Assets/plocation.mp4" type="video/mp4">
+            </video>
+            <div class="cinema-video-overlay"></div>
+        </div>
+
+        <div class="cinema-main-wrapper">
+            
+            <header class="cinema-hero-panel">
+                <h1 class="cinema-main-title">Smart Cinema Locator</h1>
+                
+                <div class="cinema-lang-scroller">
+                    <p class="cinema-subtext cinema-active-lang" data-index="0">🇺🇿 O'zbekiston bo'ylab yoningizdagi eng yaqin kinoteatrlarni va filmlar boshlanish vaqtini soniyalarigacha real vaqt rejimida aniqlang.</p>
+                    <p class="cinema-subtext" data-index="1">🇬🇧 Find cinemas near you instantly and track movie starting times with a live second-by-second countdown timer. Explore the world of cinema right where you are.</p>
+                    <p class="cinema-subtext" data-index="2">🇷🇺 Мгновенно определяйте расстояние до ближайших кинотеатров и узнавайте время начала сеансов с точностью до секунды благодаря живому таймеру.</p>
+                    <p class="cinema-subtext" data-index="3">🇦🇪 اعثر على دور السينما القريبة منك على الفور وتابع مواعيد بدء الأفلام بمؤقت تنازلي حي ثانية بثانية. عالم السينما الآن بين يديك!</p>
+                    <p class="cinema-subtext" data-index="4">🇹🇷 Bulunduğunuz konumdan en yakın sinemaya olan mesafeyi anında ölçün ve canlı sayaç sayesinde seans başlangıç zamanını saniyesi saniyesine öğrenin.</p>
+                    <p class="cinema-subtext" data-index="5">🇺🇿 Сиз турган нуқтадан энг яқин кинотеатргача бўлган масофани ўлчанг ва сеанс бошланиш вақтини сонияма-сония жонли ҳисоблагич ёрдамида аниқланг.</p>
+                </div>
+
+                <div class="cinema-pagination-dots">
+                    <span class="cinema-dot cinema-active-dot" onclick="cinemaJumpToLang(0)"></span>
+                    <span class="cinema-dot" onclick="cinemaJumpToLang(1)"></span>
+                    <span class="cinema-dot" onclick="cinemaJumpToLang(2)"></span>
+                    <span class="cinema-dot" onclick="cinemaJumpToLang(3)"></span>
+                    <span class="cinema-dot" onclick="cinemaJumpToLang(4)"></span>
+                    <span class="cinema-dot" onclick="cinemaJumpToLang(5)"></span>
+                </div>
+
+                <button id="cinemaLocBtn" class="cinema-action-btn" onclick="cinemaStartGeolocate()">
+                    <span id="cinemaBtnTxt">Joylashuvni Tasdiqlash</span>
+                    <div class="cinema-spinner" id="cinemaBtnLoader"></div>
+                </button>
+            </header>
+
+            <main class="cinema-dashboard-grid" id="cinemaGridUI">
+                <div class="cinema-list-container" id="cinemaListFeed"></div>
+
+                <div class="cinema-showcase-panel" id="cinemaShowcaseDeck">
+                    <div class="cinema-fallback-text">Seans jadvali va jonli sekundlik hisoblagichni ko'rish uchun chap paneldagi obyektlardan birini tanlang.</div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>
